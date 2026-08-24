@@ -1,0 +1,1 @@
+{"name": "Crochet Counter", "short_name": "Crochet Counter", "start_url": "./", "display": "standalone", "background_color": "#f7f3ed", "theme_color": "#6f8367", "description": "Compteur de tours, pièces et répétitions pour le crochet.", "icons": [{"src": "icon-192.png", "sizes": "192x192", "type": "image/png"}, {"src": "icon-512.png", "sizes": "512x512", "type": "image/png"}]}
