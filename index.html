@@ -1,0 +1,641 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#6f8367">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Crochet Counter">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="icon" href="icon-192.png">
+<title>🧶 Crochet Counter</title>
+<style>
+:root{--bg:#f7f3ed;--card:#fffdfa;--ink:#282722;--muted:#81796f;--green:#6f8367;--green2:#e5ecdf;--cream:#eee7dc;--line:#e2dbd1;--rose:#f1dfda;--gold:#b58b54;--shadow:0 10px 30px rgba(51,43,34,.075)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif}
+button,input,textarea,select{font:inherit}button{border:0;cursor:pointer}
+.app{max-width:780px;margin:auto;padding:env(safe-area-inset-top) 15px calc(28px + env(safe-area-inset-bottom))}
+header{display:flex;align-items:center;justify-content:space-between;padding:15px 0}.brand{display:flex;gap:11px;align-items:center}.logo{width:47px;height:47px;border-radius:15px;background:var(--green2);display:grid;place-items:center;font-size:25px}h1{margin:0;font-size:21px;letter-spacing:-.5px}.tag{font-size:11px;color:var(--muted);margin-top:2px}.icon{width:44px;height:44px;border-radius:14px;background:var(--card);box-shadow:var(--shadow);font-size:20px}
+.view{display:none}.view.active{display:block}.card{background:var(--card);border:1px solid var(--line);border-radius:23px;box-shadow:var(--shadow)}
+.hero{padding:20px;margin-bottom:13px}.hero h2{margin:0 0 5px;font-size:18px}.hero p{margin:0;color:var(--muted);font-size:12px;line-height:1.5}
+.list{display:grid;gap:10px}.item{padding:14px;display:flex;align-items:center;justify-content:space-between;background:var(--card);border:1px solid var(--line);border-radius:17px;box-shadow:var(--shadow);cursor:pointer}.left{display:flex;gap:12px;align-items:center}.avatar{width:44px;height:44px;border-radius:14px;background:var(--green2);display:grid;place-items:center;font-size:21px}.name{font-weight:760}.meta{font-size:11px;color:var(--muted);margin-top:3px}.chev{color:var(--muted);font-size:21px}.primary{background:var(--green);color:white;border-radius:14px;padding:13px 16px;font-weight:760}.wide{width:100%;margin-top:12px}.secondary{background:var(--cream);color:var(--ink);border-radius:12px;padding:10px 13px;font-size:12px}.danger{background:var(--rose);color:#8b4c45}.gold{background:#f2e9da;color:#765b37}
+.back{background:none;color:var(--green);font-weight:760;padding:7px 0}.head{padding:18px;margin-bottom:12px}.head h2{margin:4px 0;font-size:23px}.toolbar{display:flex;gap:7px;flex-wrap:wrap;margin-top:12px}
+.counter{padding:20px 16px;text-align:center}.piece-title{font-weight:760}.label{font-size:10px;color:var(--muted);letter-spacing:1px;margin-top:3px}.round{font-size:94px;line-height:.94;font-weight:850;letter-spacing:-7px;margin:20px 0 5px}.instruction{min-height:48px;background:#f6f2ec;border-radius:14px;padding:12px;display:grid;place-items:center;font-size:14px;margin:13px 0}.progress{height:8px;background:var(--cream);border-radius:99px;overflow:hidden}.bar{height:100%;width:0;background:var(--green);transition:.2s}.controls{display:flex;justify-content:center;align-items:center;gap:15px;margin:20px 0 13px}.circle{width:60px;height:60px;border-radius:50%;background:var(--cream);font-size:27px}.main{width:90px;height:90px;background:var(--green);color:white;font-size:35px;box-shadow:0 9px 22px #6f836744}.finish{width:100%;max-width:350px;background:var(--green2);color:#44513f;padding:13px;border-radius:14px;font-weight:760}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:15px}.stat{background:#f7f3ed;border-radius:13px;padding:11px}.stat b{display:block;font-size:19px}.stat span{font-size:10px;color:var(--muted)}
+.panel{padding:16px;margin-top:12px}.panel-title{font-weight:760;margin-bottom:11px}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:9px}.input,.textarea{width:100%;border:1px solid var(--line);border-radius:12px;padding:12px;background:#fff;outline:none}.textarea{min-height:75px;resize:vertical}.history{max-height:250px;overflow:auto}.history-item{display:flex;justify-content:space-between;gap:8px;border-bottom:1px solid var(--line);padding:10px 1px;font-size:12px}.history-item:last-child{border-bottom:0}.badge{background:var(--green2);padding:4px 7px;border-radius:99px;font-weight:700;font-size:10px}
+.feature-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}.feature{padding:13px;background:#f7f3ed;border-radius:15px}.feature b{display:block;font-size:13px;margin-bottom:3px}.feature span{font-size:11px;color:var(--muted);line-height:1.4}
+.banner{padding:14px;margin-bottom:12px;background:var(--green2);border-radius:17px}.banner b{font-size:13px}.banner div{font-size:11px;color:#55634f;margin-top:4px;line-height:1.4}
+.modal{position:fixed;inset:0;background:#29282455;display:none;align-items:flex-end;justify-content:center;z-index:10}.modal.open{display:flex}.sheet{width:min(780px,100%);background:var(--card);border-radius:24px 24px 0 0;padding:20px 17px calc(22px + env(safe-area-inset-bottom))}.sheet h3{margin:0 0 15px}.field{margin-bottom:12px}.field label{display:block;font-size:10px;color:var(--muted);margin:0 0 6px;text-transform:uppercase;letter-spacing:.6px}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:9px}
+.toast{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom));transform:translate(-50%,20px);opacity:0;background:#2d302a;color:#fff;border-radius:12px;padding:11px 15px;font-size:12px;transition:.2s;z-index:20}.toast.show{opacity:1;transform:translate(-50%,0)}
+.empty{text-align:center;color:var(--muted);padding:23px;font-size:13px}
+@media(min-width:700px){.list{grid-template-columns:1fr 1fr}.sheet{border-radius:24px;margin-bottom:18px}.modal{align-items:center}}
+
+.mode-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.mode-choice{width:100%;text-align:left;padding:13px;border:1px solid var(--line);border-radius:15px;background:#fffdfa;color:var(--ink)}
+.mode-choice span{display:block;font-size:24px;margin-bottom:5px}
+.mode-choice b{display:block;font-size:13px}
+.mode-choice small{display:block;color:var(--muted);font-size:10px;line-height:1.35;margin-top:4px}
+.mode-choice.active{border:2px solid var(--green);background:var(--green2)}
+.reference-preview{margin-top:10px}.preview-label{font-size:10px;color:var(--muted);margin-bottom:6px;text-transform:uppercase;letter-spacing:.6px}
+.pdf-preview{width:100%;height:430px;border:1px solid var(--line);border-radius:12px;background:#fff}
+.reference-image{display:block;width:100%;max-height:430px;object-fit:contain;border:1px solid var(--line);border-radius:12px;background:#fff}
+@media(max-width:560px){.mode-grid{grid-template-columns:1fr}}
+
+.header-actions{display:flex;align-items:center;gap:7px;position:relative}.lang-btn{border:1px solid var(--line);background:#fffdfa;border-radius:12px;min-width:42px;height:38px;font-size:20px;cursor:pointer;box-shadow:0 3px 10px rgba(0,0,0,.04)}.lang-menu{position:fixed;top:68px;right:16px;z-index:50;display:none;width:190px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:7px;box-shadow:0 12px 35px rgba(0,0,0,.12)}.lang-menu.open{display:block}.lang-menu button{display:block;width:100%;text-align:left;border:0;background:transparent;padding:10px 11px;border-radius:10px;color:var(--ink);font-size:12px;cursor:pointer}.lang-menu button:hover{background:var(--green2)}
+</style>
+<body>
+<div class="app">
+<header>
+  <div class="brand"><div class="logo">🧶</div><div><h1>🧶 Crochet Counter</h1><div class="tag">Votre compagnon de crochet ✨</div></div></div>
+  <div class="header-actions"><button id="langBtn" class="lang-btn" onclick="toggleLangMenu()" aria-label="Change language">🇫🇷</button><button class="icon" onclick="openProject()">＋</button></div>
+</header>
+
+<div id="langMenu" class="lang-menu" aria-hidden="true">
+  <button onclick="setLang('fr')">🇫🇷 Français</button>
+  <button onclick="setLang('en')">🇬🇧 English</button>
+  <button onclick="setLang('es')">🇪🇸 Español</button>
+  <button onclick="setLang('de')">🇩🇪 Deutsch</button>
+  <button onclick="setLang('it')">🇮🇹 Italiano</button>
+  <button onclick="setLang('pt')">🇵🇹 Português</button>
+  <button onclick="setLang('nl')">🇳🇱 Nederlands</button>
+</div>
+<section id="home" class="view active">
+  <div class="card hero"><h2>Bonjour 👋</h2><p>Comptez vos tours, gardez vos notes et retrouvez votre patron au même endroit.</p></div>
+
+  <div class="card banner"><b>✨ Pensé pour tous les ouvrages</b><div>Un ouvrage unique comme un napperon, ou un projet composé de plusieurs pièces : choisissez simplement le bon mode.</div></div>
+
+  <div class="card banner" style="background:#fffdfa;border:1px solid var(--line)">
+    <b>💾 Vos projets sont sauvegardés sur cet appareil.</b>
+    <div>Pensez à conserver vos données Safari pour retrouver votre progression.</div>
+  </div>
+
+  <div id="projects" class="list"></div>
+  <button class="primary wide" onclick="openProject()">＋ Nouveau projet</button>
+
+  <div class="card panel"><div class="panel-title">Pourquoi Crochet Counter ? 🧶</div><div class="feature-grid">
+    <div class="feature"><b>🔢 Compteur intelligent</b><span>Un compteur par ouvrage ou par pièce, sans avoir à prévoir tout le patron.</span></div>
+    <div class="feature"><b>📄 Patron à portée de main</b><span>Ajoutez un PDF ou une image et gardez-le près de votre compteur.</span></div>
+    <div class="feature"><b>💾 Reprise instantanée</b><span>Votre progression reste enregistrée sur l’appareil.</span></div>
+    <div class="feature"><b>📖 Historique</b><span>Retrouvez les tours déjà réalisés et leurs notes.</span></div>
+  </div></div>
+</section>
+
+<section id="project" class="view">
+  <button class="back" onclick="show('home')">‹ Mes projets</button>
+  <div class="card head">
+    <div class="label" id="projectModeLabel">PROJET</div>
+    <h2 id="projectName"></h2>
+    <div class="meta" id="projectMeta"></div>
+    <div class="meta" style="margin-top:8px">💾 Sauvegardé sur cet appareil</div>
+    <div class="toolbar">
+      <button class="secondary" id="addPieceBtn" onclick="openPiece()">＋ Pièce</button>
+      <button class="secondary" onclick="renameProject()">✏️ Renommer</button>
+      <button class="secondary danger" onclick="deleteProject()">Supprimer</button>
+    </div>
+  </div>
+
+  <div class="card panel reference-panel">
+    <div class="panel-title">📄 Patron / référence</div>
+    <p class="help">Ajoutez votre PDF ou votre image pour pouvoir le consulter et comparer les tours pendant votre création.</p>
+    <input id="referenceFile" type="file" accept="application/pdf,image/*" hidden onchange="attachReference(event)">
+    <div class="actions">
+      <button class="primary" onclick="$('referenceFile').click()">📎 Ajouter un PDF ou une image</button>
+      <button class="secondary" id="openReferenceBtn" style="display:none" onclick="openReference()">👀 Voir le patron</button>
+      <button class="secondary danger" id="removeReferenceBtn" style="display:none" onclick="removeReference()">Supprimer</button>
+    </div>
+    <div id="referenceName" class="meta" style="margin-top:9px"></div>
+    <div class="field" style="margin-top:12px">
+      <label>Texte du patron à copier-coller</label>
+      <textarea class="textarea" id="refText" placeholder="Copiez-collez ici une partie du patron pour la garder sous la main…"></textarea>
+    </div>
+    <button class="secondary" onclick="saveReferenceText()">💾 Enregistrer le texte</button>
+    <div id="referencePreview" class="reference-preview"></div>
+  </div>
+
+  <div id="pieces" class="list"></div>
+</section>
+
+<section id="counter" class="view">
+  <button class="back" onclick="showProject()">‹ Retour au projet</button>
+  <div class="card counter">
+    <div class="piece-title" id="pieceName"></div><div class="label">TOUR EN COURS</div>
+    <div class="round" id="round">1</div><div class="meta">Sauvegarde automatique 💾</div>
+    <button class="reference-link" id="counterReferenceBtn" style="display:none" onclick="openReference()">📄 Voir le patron</button>
+    <div class="instruction" id="instruction">Ajoutez une instruction ✍️</div>
+    <div class="progress"><div class="bar" id="bar"></div></div>
+    <div class="controls"><button class="circle" onclick="move(-1)">−</button><button class="circle main" onclick="finish()">+</button><button class="circle" onclick="move(1)">›</button></div>
+    <button class="finish" onclick="finish()">✓ Tour terminé</button>
+    <div class="stats"><div class="stat"><b id="done">0</b><span>tours finis</span></div><div class="stat"><b id="stitches">—</b><span>mailles</span></div><div class="stat"><b id="pct">—</b><span>objectif</span></div></div>
+  </div>
+
+  <div class="card panel"><div class="panel-title">✍️ Tour actuel</div><div class="grid2">
+    <input class="input" id="inst" placeholder="Ex. (3 ms, 1 aug) × 6">
+    <input class="input" id="st" type="number" inputmode="numeric" min="0" placeholder="Mailles">
+  </div><div class="actions"><button class="secondary" onclick="saveInfo()">Enregistrer</button><button class="secondary" onclick="undo()">↶ Annuler</button></div></div>
+
+  <div class="card panel"><div class="panel-title">🔁 Répétitions</div><div class="grid2">
+    <input class="input" id="repTotal" type="number" min="0" inputmode="numeric" placeholder="Total ex. 6">
+    <input class="input" id="repDone" type="number" min="0" inputmode="numeric" placeholder="Réalisées">
+  </div><div class="actions"><button class="secondary" onclick="saveReps()">Enregistrer</button><button class="gold" onclick="addRep()">＋ 1 répétition</button></div></div>
+
+  <div class="card panel"><div class="panel-title">📖 Historique</div><div id="history" class="history"></div></div>
+</section>
+</div>
+
+<div id="modal" class="modal" onclick="if(event.target===this)closeModal()">
+  <div class="sheet">
+    <h3 id="modalTitle"></h3>
+    <div class="field"><label>Nom de l’ouvrage</label><input class="input" id="mName" placeholder="Ex. Tortue chenille"></div>
+    <div class="field">
+      <label>Comment souhaitez-vous le suivre ?</label>
+      <div class="mode-grid">
+        <button type="button" class="mode-choice active" id="modeSingle" onclick="selectMode('single')"><span>🧶</span><b>Ouvrage unique</b><small>Napperon, couture simple, une seule forme…</small></button>
+        <button type="button" class="mode-choice" id="modeMulti" onclick="selectMode('multi')"><span>🧩</span><b>Plusieurs pièces</b><small>Tête, pattes, carapace, assemblage…</small></button>
+      </div>
+    </div>
+    <div class="actions"><button class="primary" id="saveModal">Créer ✨</button><button class="secondary" onclick="closeModal()">Annuler</button></div>
+  </div>
+</div>
+
+<div id="referenceModal" class="modal" onclick="if(event.target===this)closeReferenceModal()">
+  <div class="sheet reference-sheet">
+    <h3>📄 Mon patron</h3>
+    <div id="referenceLarge"></div>
+    <div class="actions"><button class="secondary" onclick="closeReferenceModal()">Fermer</button></div>
+  </div>
+</div>
+
+<div id="toast" class="toast"></div>
+
+<script>
+const KEY="crochetCounterV5";
+let db={projects:[]},pid=null,part=null,finishing=false,currentMode="single",referenceUrl=null,referenceObjectUrl=null;
+
+try{db=JSON.parse(localStorage.getItem(KEY))||db}catch(e){}
+db.projects=(db.projects||[]).map(p=>{
+  if(!p.mode)p.mode=p.pieces&&p.pieces.length===1&&p.pieces[0]?.single?"single":"multi";
+  if(!p.pieces)p.pieces=[];
+  if(p.mode==="single" && !p.pieces.length)p.pieces=[newCounter(p.name||"Mon ouvrage")];
+  return p;
+});
+
+const $=x=>document.getElementById(x),uid=()=>Math.random().toString(36).slice(2)+Date.now().toString(36);
+
+function persist(){localStorage.setItem(KEY,JSON.stringify(db));renderHome()}
+function show(id){document.querySelectorAll(".view").forEach(x=>x.classList.remove("active"));$(id).classList.add("active")}
+function P(){return db.projects.find(x=>x.id===pid)}
+function X(){return P()?.pieces?.find(x=>x.id===part)}
+
+function openProject(){
+  $("modalTitle").textContent=tr("✨ Nouveau projet");
+  $("mName").value="";
+  selectMode("single");
+  $("saveModal").onclick=createProject;
+  $("modal").classList.add("open");
+}
+
+function selectMode(mode){
+  currentMode=mode;
+  $("modeSingle").classList.toggle("active",mode==="single");
+  $("modeMulti").classList.toggle("active",mode==="multi");
+}
+
+function openPiece(){
+  const p=P();
+  if(!p || p.mode!=="multi")return;
+  $("modalTitle").textContent=tr("🧩 Ajouter une pièce");
+  $("mName").value="";
+  currentMode="piece";
+  $("modeSingle").classList.remove("active");
+  $("modeMulti").classList.add("active");
+  $("saveModal").onclick=createPiece;
+  $("modal").classList.add("open");
+}
+
+function closeModal(){$("modal").classList.remove("open")}
+
+function newCounter(name){
+  return {id:uid(),name,round:1,done:0,instruction:"",stitches:null,target:null,repTotal:null,repDone:0,history:[],stack:[]};
+}
+
+function createProject(){
+  const name=$("mName").value.trim()||"Mon ouvrage";
+  const mode=currentMode==="multi"?"multi":"single";
+  const p={id:uid(),name,mode,icon:mode==="multi"?"🧩":"🧶",pieces:[],referenceText:"",referenceName:"",referenceType:""};
+  if(mode==="single"){
+    const x=newCounter(name);
+    x.single=true;
+    p.pieces=[x];
+  }
+  db.projects.unshift(p);
+  pid=p.id;
+  part=p.pieces[0]?.id||null;
+  persist();
+  closeModal();
+  if(mode==="single")showCounter();else showProject();
+}
+
+function createPiece(){
+  const p=P();
+  if(!p)return;
+  const name=$("mName").value.trim()||"Nouvelle pièce";
+  const x=newCounter(name);
+  p.pieces.push(x);
+  part=x.id;
+  persist();
+  closeModal();
+  showCounter();
+}
+
+function showProject(){show("project");renderProject()}
+function showCounter(){show("counter");renderCounter()}
+
+function renderHome(){
+  const e=$("projects");
+  if(!db.projects.length){e.innerHTML=`<div class="card empty">${tr("Aucun projet pour le moment 🌱")}</div>`;return}
+  e.innerHTML=db.projects.map(p=>{
+    const isSingle=p.mode!=="multi";
+    const count=p.pieces?.length||0;
+    const detail=isSingle?tr("Ouvrage unique"):`${count} ${pieceWord(count)}`;
+    return `<div class="item" onclick="openP('${p.id}')"><div class="left"><div class="avatar">${isSingle?"🧶":"🧩"}</div><div><div class="name">${esc(p.name)}</div><div class="meta">${detail}</div></div></div><div class="chev">›</div></div>`
+  }).join("")
+}
+
+function openP(id){pid=id;const p=P();part=p?.pieces?.[0]?.id||null;showProject()}
+
+async function renderProject(){
+  const p=P(); if(!p)return;
+  const isSingle=p.mode!=="multi";
+  $("projectName").textContent=p.name;
+  $("projectModeLabel").textContent=isSingle?"OUVRAGE UNIQUE":"PROJET À PLUSIEURS PIÈCES";
+  $("projectMeta").textContent=isSingle?tr("Un seul compteur pour cet ouvrage"):`${p.pieces.length} ${pieceWord(p.pieces.length)}`;
+  $("addPieceBtn").style.display=isSingle?"none":"inline-block";
+  $("refText").value=p.referenceText||"";
+  $("pieces").innerHTML=isSingle
+    ? `<div class="card banner"><b>${tr("🧶 Compteur de l’ouvrage")}</b><div>${tr("Pas besoin de créer une pièce : ce compteur suit directement votre ouvrage.")}</div><button class="primary" style="margin-top:10px" onclick="openPart('${p.pieces[0].id}')">${tr("Ouvrir le compteur →")}</button></div>`
+    : (p.pieces.length
+      ? p.pieces.map(x=>`<div class="item" onclick="openPart('${x.id}')"><div class="left"><div class="avatar">🧩</div><div><div class="name">${esc(x.name)}</div><div class="meta">${dynamicRoundLabel(x.round,x.done)}${x.repTotal?` • 🔁 ${x.repDone}/${x.repTotal}`:""}</div></div></div><div class="chev">›</div></div>`).join("")
+      : `<div class="card empty">${tr("Aucune pièce pour le moment. Ajoutez-en une quand vous en avez besoin 🧩")}</div>`);
+  await renderReference(p);
+}
+
+function openPart(id){part=id;showCounter()}
+async function renderCounter(){
+  const x=X(); if(!x)return;
+  const p=P();
+  $("pieceName").textContent=(p?.mode!=="multi"?"🧶 ":"🧩 ")+x.name;
+  $("round").textContent=x.round;
+  $("instruction").textContent=x.instruction||"Ajoutez une instruction ✍️";
+  $("inst").value=x.instruction||"";
+  $("st").value=x.stitches??"";
+  $("repTotal").value=x.repTotal??"";
+  $("repDone").value=x.repDone??0;
+  $("done").textContent=x.done;
+  $("stitches").textContent=x.stitches??"—";
+  $("pct").textContent=x.target?Math.round(x.done/x.target*100)+"%":"—";
+  $("bar").style.width=x.target?Math.min(100,x.done/x.target*100)+"%":"0%";
+  $("history").innerHTML=x.history.length?x.history.map(h=>`<div class="history-item"><span><span class="badge">${dynamicHistoryLabel(h.round)}</span> ${esc(h.text)}${h.rep?` • 🔁 ${h.rep}`:""}</span><span class="meta">${h.time}</span></div>`).join(""):`<div class="empty">${tr("Aucun tour terminé 🌱")}</div>`;
+  $("counterReferenceBtn").style.display=(p?.referenceName||p?.referenceText)?"inline-flex":"none";
+}
+
+function snap(x){x.stack.push(JSON.stringify({round:x.round,done:x.done,instruction:x.instruction,stitches:x.stitches,target:x.target,repTotal:x.repTotal,repDone:x.repDone,history:x.history}));if(x.stack.length>40)x.stack.shift()}
+
+function saveInfo(){let x=X();x.instruction=$("inst").value.trim();x.stitches=$("st").value?Number($("st").value):null;persist();renderCounter();toast("Enregistré ✓")}
+function saveReps(){let x=X();x.repTotal=$("repTotal").value?Number($("repTotal").value):null;x.repDone=Math.max(0,Number($("repDone").value)||0);persist();renderCounter();toast("Répétitions enregistrées 🔁")}
+function addRep(){let x=X();x.repDone++;if(x.repTotal&&x.repDone>x.repTotal)x.repDone=x.repTotal;persist();renderCounter();if(navigator.vibrate)navigator.vibrate(15)}
+
+function finish(){
+  if(finishing)return;
+  finishing=true;
+  let x=X();
+  if(!x){finishing=false;return}
+  snap(x);
+  x.instruction=$("inst").value.trim();
+  x.stitches=$("st").value?Number($("st").value):null;
+  x.repTotal=$("repTotal").value?Number($("repTotal").value):null;
+  x.repDone=Math.max(0,Number($("repDone").value)||0);
+  x.history.unshift({round:x.round,text:x.instruction||tr("Tour terminé"),time:localTime(Date.now()),rep:x.repTotal?x.repDone+"/"+x.repTotal:null});
+  x.done++;
+  x.round++;
+  persist();renderCounter();toast("Tour terminé ✓");
+  if(navigator.vibrate)navigator.vibrate(25);
+  setTimeout(()=>{finishing=false},500)
+}
+
+function move(n){let x=X();snap(x);x.round=Math.max(1,x.round+n);x.done=Math.max(0,x.round-1);persist();renderCounter()}
+function undo(){let x=X();if(!x.stack.length){toast("Rien à annuler");return}Object.assign(x,JSON.parse(x.stack.pop()));persist();renderCounter();toast("Action annulée ↶")}
+function renameProject(){let p=P(),n=prompt(tr("Nouveau nom"),p.name);if(n&&n.trim()){p.name=n.trim();if(p.mode!=="multi"&&p.pieces[0])p.pieces[0].name=n.trim();persist();renderProject()}}
+function deleteProject(){if(confirm(tr("Supprimer ce projet et toutes ses données ?"))){db.projects=db.projects.filter(x=>x.id!==pid);pid=null;part=null;persist();show("home")}}
+function esc(s){return String(s??"").replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"}[m]))}
+function toast(t){let e=$("toast");e.textContent=t;e.classList.add("show");clearTimeout(window.tt);window.tt=setTimeout(()=>e.classList.remove("show"),1400)}
+
+function openReference(){
+  const p=P();if(!p)return;
+  $("referenceModal").classList.add("open");
+  const box=$("referenceLarge");
+  box.innerHTML="";
+  if(referenceObjectUrl){
+    if(p.referenceType==="application/pdf") box.innerHTML=`<iframe class="pdf-viewer" src="${referenceObjectUrl}"></iframe>`;
+    else box.innerHTML=`<img class="reference-image large" src="${referenceObjectUrl}" alt="Patron">`;
+  }
+  if(p.referenceText) box.innerHTML+=`<div class="reference-text"><b>Texte copié-collé</b><pre>${esc(p.referenceText)}</pre></div>`;
+  if(!box.innerHTML)box.innerHTML='<div class="empty">Aucun fichier ou texte ajouté.</div>';
+}
+function closeReferenceModal(){$("referenceModal").classList.remove("open")}
+async function saveReferenceText(){
+  const p=P();if(!p)return;
+  p.referenceText=$("refText").value.trim();
+  persist();await renderProject();toast("Référence enregistrée ✓");renderCounter();
+}
+function dbOpen(){
+  return new Promise((resolve,reject)=>{
+    const req=indexedDB.open("CrochetCounterFiles",1);
+    req.onupgradeneeded=()=>req.result.createObjectStore("files");
+    req.onsuccess=()=>resolve(req.result);
+    req.onerror=()=>reject(req.error);
+  })
+}
+async function storeFile(key,file){
+  const dbx=await dbOpen();
+  await new Promise((resolve,reject)=>{
+    const tx=dbx.transaction("files","readwrite");
+    tx.objectStore("files").put(file,key);
+    tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error);
+  });
+}
+async function getFile(key){
+  try{
+    const dbx=await dbOpen();
+    return await new Promise((resolve,reject)=>{
+      const req=dbx.transaction("files").objectStore("files").get(key);
+      req.onsuccess=()=>resolve(req.result||null);req.onerror=()=>reject(req.error);
+    })
+  }catch(e){return null}
+}
+async function deleteFile(key){
+  try{
+    const dbx=await dbOpen();
+    await new Promise((resolve,reject)=>{
+      const tx=dbx.transaction("files","readwrite");tx.objectStore("files").delete(key);
+      tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error);
+    })
+  }catch(e){}
+}
+async function attachReference(event){
+  const file=event.target.files?.[0],p=P();if(!file||!p)return;
+  if(!file.type.startsWith("image/")&&file.type!=="application/pdf"){toast("Choisissez un PDF ou une image");return}
+  await storeFile(p.id,file);
+  p.referenceName=file.name;p.referenceType=file.type;
+  persist();await renderProject();await renderReference(p);renderCounter();
+  toast("Patron ajouté ✓");
+  event.target.value="";
+}
+async function renderReference(p){
+  if(referenceObjectUrl){URL.revokeObjectURL(referenceObjectUrl);referenceObjectUrl=null}
+  $("referencePreview").innerHTML="";
+  $("openReferenceBtn").style.display=(p.referenceName||p.referenceText)?"inline-flex":"none";
+  $("removeReferenceBtn").style.display=p.referenceName?"inline-flex":"none";
+  $("referenceName").textContent=p.referenceName?`📎 ${p.referenceName}`:"";
+  if(!p.referenceName)return;
+  const file=await getFile(p.id);
+  if(!file)return;
+  referenceObjectUrl=URL.createObjectURL(file);
+  if(p.referenceType==="application/pdf"){
+    $("referencePreview").innerHTML=`<div class="preview-label">Aperçu</div><iframe class="pdf-preview" src="${referenceObjectUrl}"></iframe>`;
+  }else{
+    $("referencePreview").innerHTML=`<div class="preview-label">Aperçu</div><img class="reference-image" src="${referenceObjectUrl}" alt="Patron">`;
+  }
+}
+async function removeReference(){
+  const p=P();if(!p)return;
+  if(!confirm(tr("Retirer le PDF ou l’image de ce projet ?")))return;
+  await deleteFile(p.id);
+  p.referenceName="";p.referenceType="";
+  persist();await renderProject();renderCounter();toast("Patron retiré");
+}
+
+
+
+function roundWord(n){const m={fr:["tour","tours"],en:["round","rounds"],es:["vuelta","vueltas"],de:["Runde","Runden"],it:["giro","giri"],pt:["carreira","carreiras"],nl:["toer","toeren"]}[currentLang]||["round","rounds"];return n===1?m[0]:m[1]}
+function doneWord(n){const m={fr:["terminé","terminés"],en:["done","done"],es:["terminada","terminadas"],de:["fertig","fertig"],it:["completato","completati"],pt:["concluída","concluídas"],nl:["voltooid","voltooid"]}[currentLang]||["done","done"];return n===1?m[0]:m[1]}
+function pieceWord(n){const m={fr:["pièce","pièces"],en:["piece","pieces"],es:["pieza","piezas"],de:["Teil","Teile"],it:["pezzo","pezzi"],pt:["peça","peças"],nl:["onderdeel","onderdelen"]}[currentLang]||["piece","pieces"];return n===1?m[0]:m[1]}
+function dynamicRoundLabel(round,done){return `${roundWord(1).replace(/^./,c=>c.toUpperCase())} ${round} • ${done} ${doneWord(done)}`}
+function dynamicHistoryLabel(round){return `${roundWord(1).replace(/^./,c=>c.toUpperCase())} ${round}`}
+function localTime(ts){return new Date(ts).toLocaleTimeString(currentLang==="fr"?"fr-FR":currentLang==="en"?"en-GB":currentLang==="es"?"es-ES":currentLang==="de"?"de-DE":currentLang==="it"?"it-IT":currentLang==="pt"?"pt-PT":"nl-NL",{hour:"2-digit",minute:"2-digit"})}
+
+const LANGS={
+  fr:{flag:"🇫🇷",name:"Français",strings:{
+    "Nouveau nom":"Nouveau nom",
+    "Nom du projet":"Nom du projet",
+    "Supprimer ce patron ?":"Supprimer ce patron ?",
+    "Supprimer ce projet et toutes ses données ?":"Supprimer ce projet et toutes ses données ?",
+    "🧩 Ajouter une pièce":"🧩 Ajouter une pièce",
+    "Retirer le PDF ou l’image de ce projet ?":"Retirer le PDF ou l’image de ce projet ?",
+    "Tour terminé":"Tour terminé",
+    "Un seul compteur pour cet ouvrage":"Un seul compteur pour cet ouvrage",
+    "🧶 Compteur de l’ouvrage":"🧶 Compteur de l’ouvrage",
+    "Pas besoin de créer une pièce : ce compteur suit directement votre ouvrage.":"Pas besoin de créer une pièce : ce compteur suit directement votre ouvrage.",
+    "Ouvrir le compteur →":"Ouvrir le compteur →",
+    "Aucune pièce pour le moment. Ajoutez-en une quand vous en avez besoin 🧩":"Aucune pièce pour le moment. Ajoutez-en une quand vous en avez besoin 🧩",
+    "Aucun projet pour le moment 🌱":"Aucun projet pour le moment 🌱",
+    "Bonjour 👋":"Bonjour 👋","Comptez vos tours, gardez vos notes et retrouvez votre patron au même endroit.":"Comptez vos tours, gardez vos notes et retrouvez votre patron au même endroit.",
+    "✨ Pensé pour tous les ouvrages":"✨ Pensé pour tous les ouvrages","Un ouvrage unique comme un napperon, ou un projet composé de plusieurs pièces : choisissez simplement le bon mode.":"Un ouvrage unique comme un napperon, ou un projet composé de plusieurs pièces : choisissez simplement le bon mode.",
+    "💾 Vos projets sont sauvegardés sur cet appareil.":"💾 Vos projets sont sauvegardés sur cet appareil.","Pensez à conserver vos données Safari pour retrouver votre progression.":"Pensez à conserver vos données Safari pour retrouver votre progression.",
+    "＋ Nouveau projet":"＋ Nouveau projet","Pourquoi Crochet Counter ? 🧶":"Pourquoi Crochet Counter ? 🧶","🔢 Compteur intelligent":"🔢 Compteur intelligent","📄 Patron à portée de main":"📄 Patron à portée de main","💾 Reprise instantanée":"💾 Reprise instantanée","📖 Historique":"📖 Historique",
+    "‹ Mes projets":"‹ Mes projets","PROJET":"PROJET","PROJET À PLUSIEURS PIÈCES":"PROJET À PLUSIEURS PIÈCES","OUVRAGE UNIQUE":"OUVRAGE UNIQUE","✏️ Renommer":"✏️ Renommer","Supprimer":"Supprimer","＋ Pièce":"＋ Pièce","📄 Patron / référence":"📄 Patron / référence","📎 Ajouter un PDF ou une image":"📎 Ajouter un PDF ou une image","👀 Voir le patron":"👀 Voir le patron","Supprimer":"Supprimer","Texte du patron à copier-coller":"Texte du patron à copier-coller","💾 Enregistrer le texte":"💾 Enregistrer le texte",
+    "🧶 Ouvrage unique":"🧶 Ouvrage unique","🧩 Plusieurs pièces":"🧩 Plusieurs pièces","Napperon, couture simple, une seule forme…":"Napperon, couture simple, une seule forme…","Tête, pattes, carapace, assemblage…":"Tête, pattes, carapace, assemblage…","Créer ✨":"Créer ✨","Annuler":"Annuler",
+    "‹ Retour au projet":"‹ Retour au projet","TOUR EN COURS":"TOUR EN COURS","Sauvegarde automatique 💾":"Sauvegarde automatique 💾","📄 Voir le patron":"📄 Voir le patron","Ajoutez une instruction ✍️":"Ajoutez une instruction ✍️","✓ Tour terminé":"✓ Tour terminé","tours finis":"tours finis","mailles":"mailles","objectif":"objectif","✍️ Tour actuel":"✍️ Tour actuel","Enregistrer":"Enregistrer","↶ Annuler":"↶ Annuler","🔁 Répétitions":"🔁 Répétitions","＋ 1 répétition":"＋ 1 répétition","📖 Historique":"📖 Historique","Aucun tour terminé 🌱":"Aucun tour terminé 🌱","Nouveau projet":"Nouveau projet","Mon ouvrage":"Mon ouvrage","Nouvelle pièce":"Nouvelle pièce","Ouvrage unique":"Ouvrage unique","Plusieurs pièces":"Plusieurs pièces","Ajouter une pièce":"Ajouter une pièce","📄 Mon patron":"📄 Mon patron","Fermer":"Fermer","Aucun fichier ou texte ajouté.":"Aucun fichier ou texte ajouté.","Texte copié-collé":"Texte copié-collé","Aperçu":"Aperçu","Patron retiré":"Patron retiré","Patron ajouté ✓":"Patron ajouté ✓","Référence enregistrée ✓":"Référence enregistrée ✓","Tour terminé ✓":"Tour terminé ✓","Action annulée ↶":"Action annulée ↶","Répétitions enregistrées 🔁":"Répétitions enregistrées 🔁","Enregistré ✓":"Enregistré ✓","Rien à annuler":"Rien à annuler","Ajouter une instruction ✍️":"Ajouter une instruction ✍️","Votre compagnon de crochet ✨":"Votre compagnon de crochet ✨"
+  }},
+  en:{flag:"🇬🇧",name:"English",strings:{
+    "Nouveau nom":"New name",
+    "Nom du projet":"Project name",
+    "Supprimer ce patron ?":"Delete this pattern?",
+    "Supprimer ce projet et toutes ses données ?":"Delete this project and all its data?",
+    "🧩 Ajouter une pièce":"🧩 Add a piece",
+    "Retirer le PDF ou l’image de ce projet ?":"Remove the PDF or image from this project?",
+    "Tour terminé":"Round complete",
+    "Un seul compteur pour cet ouvrage":"A single counter for this project",
+    "🧶 Compteur de l’ouvrage":"🧶 Project counter",
+    "Pas besoin de créer une pièce : ce compteur suit directement votre ouvrage.":"No need to create a piece: this counter tracks your project directly.",
+    "Ouvrir le compteur →":"Open the counter →",
+    "Aucune pièce pour le moment. Ajoutez-en une quand vous en avez besoin 🧩":"No pieces yet. Add one whenever you need it 🧩",
+    "Aucun projet pour le moment 🌱":"No projects yet 🌱",
+    "Bonjour 👋":"Hello 👋","Comptez vos tours, gardez vos notes et retrouvez votre patron au même endroit.":"Count your rounds, keep your notes, and keep your pattern in one place.",
+    "✨ Pensé pour tous les ouvrages":"✨ Made for every project","Un ouvrage unique comme un napperon, ou un projet composé de plusieurs pièces : choisissez simplement le bon mode.":"A single piece such as a doily, or a project made of several pieces: simply choose the right mode.",
+    "💾 Vos projets sont sauvegardés sur cet appareil.":"💾 Your projects are saved on this device.","Pensez à conserver vos données Safari pour retrouver votre progression.":"Keep your Safari data to preserve your progress.",
+    "＋ Nouveau projet":"＋ New project","Pourquoi Crochet Counter ? 🧶":"Why Crochet Counter? 🧶","🔢 Compteur intelligent":"🔢 Smart counter","📄 Patron à portée de main":"📄 Pattern at hand","💾 Reprise instantanée":"💾 Pick up instantly","📖 Historique":"📖 History",
+    "‹ Mes projets":"‹ My projects","PROJET":"PROJECT","PROJET À PLUSIEURS PIÈCES":"MULTI-PIECE PROJECT","OUVRAGE UNIQUE":"SINGLE PROJECT","✏️ Renommer":"✏️ Rename","Supprimer":"Delete","＋ Pièce":"＋ Piece","📄 Patron / référence":"📄 Pattern / reference","📎 Ajouter un PDF ou une image":"📎 Add a PDF or image","👀 Voir le patron":"👀 View pattern","Texte du patron à copier-coller":"Pattern text to copy and paste","💾 Enregistrer le texte":"💾 Save text",
+    "🧶 Ouvrage unique":"🧶 Single project","🧩 Plusieurs pièces":"🧩 Multiple pieces","Napperon, couture simple, une seule forme…":"Doily, simple seam, one shape…","Tête, pattes, carapace, assemblage…":"Head, legs, shell, assembly…","Créer ✨":"Create ✨","Annuler":"Cancel",
+    "‹ Retour au projet":"‹ Back to project","TOUR EN COURS":"CURRENT ROUND","Sauvegarde automatique 💾":"Auto-save 💾","📄 Voir le patron":"📄 View pattern","Ajoutez une instruction ✍️":"Add an instruction ✍️","✓ Tour terminé":"✓ Round complete","tours finis":"rounds done","mailles":"stitches","objectif":"goal","✍️ Tour actuel":"✍️ Current round","Enregistrer":"Save","↶ Annuler":"↶ Undo","🔁 Répétitions":"🔁 Repetitions","＋ 1 répétition":"＋ 1 repetition","📖 Historique":"📖 History","Aucun tour terminé 🌱":"No completed rounds yet 🌱","Nouveau projet":"New project","Mon ouvrage":"My project","Nouvelle pièce":"New piece","Ouvrage unique":"Single project","Plusieurs pièces":"Multiple pieces","Ajouter une pièce":"Add a piece","📄 Mon patron":"📄 My pattern","Fermer":"Close","Aucun fichier ou texte ajouté.":"No file or text added.","Texte copié-collé":"Copied text","Aperçu":"Preview","Patron retiré":"Pattern removed","Patron ajouté ✓":"Pattern added ✓","Référence enregistrée ✓":"Reference saved ✓","Tour terminé ✓":"Round complete ✓","Action annulée ↶":"Action undone ↶","Répétitions enregistrées 🔁":"Repetitions saved 🔁","Enregistré ✓":"Saved ✓","Rien à annuler":"Nothing to undo","Ajouter une instruction ✍️":"Add an instruction ✍️","Votre compagnon de crochet ✨":"Your crochet companion ✨"
+  }},
+  es:{flag:"🇪🇸",name:"Español",strings:{
+    "Nouveau nom":"Nuevo nombre",
+    "Nom du projet":"Nombre del proyecto",
+    "Supprimer ce patron ?":"¿Eliminar este patrón?",
+    "Supprimer ce projet et toutes ses données ?":"¿Eliminar este proyecto y todos sus datos?",
+    "🧩 Ajouter une pièce":"🧩 Añadir una pieza",
+    "Retirer le PDF ou l’image de ce projet ?":"¿Quitar el PDF o la imagen de este proyecto?",
+    "Tour terminé":"Vuelta terminada",
+    "Un seul compteur pour cet ouvrage":"Un solo contador para este proyecto",
+    "🧶 Compteur de l’ouvrage":"🧶 Contador del proyecto",
+    "Pas besoin de créer une pièce : ce compteur suit directement votre ouvrage.":"No hace falta crear una pieza: este contador sigue tu proyecto directamente.",
+    "Ouvrir le compteur →":"Abrir el contador →",
+    "Aucune pièce pour le moment. Ajoutez-en une quand vous en avez besoin 🧩":"Aún no hay piezas. Añade una cuando la necesites 🧩",
+    "Aucun projet pour le moment 🌱":"Aún no hay proyectos 🌱",
+    "Bonjour 👋":"Hola 👋","Comptez vos tours, gardez vos notes et retrouvez votre patron au même endroit.":"Cuenta tus vueltas, guarda tus notas y ten tu patrón en un solo lugar.",
+    "✨ Pensé pour tous les ouvrages":"✨ Pensado para todos los proyectos","Un ouvrage unique comme un napperon, ou un projet composé de plusieurs pièces : choisissez simplement le bon mode.":"Una sola pieza, como un mantelito, o un proyecto con varias piezas: elige el modo adecuado.",
+    "💾 Vos projets sont sauvegardés sur cet appareil.":"💾 Tus proyectos se guardan en este dispositivo.","Pensez à conserver vos données Safari pour retrouver votre progression.":"Conserva los datos de Safari para mantener tu progreso.",
+    "＋ Nouveau projet":"＋ Nuevo proyecto","Pourquoi Crochet Counter ? 🧶":"¿Por qué Crochet Counter? 🧶","🔢 Compteur intelligent":"🔢 Contador inteligente","📄 Patron à portée de main":"📄 Patrón a mano","💾 Reprise instantanée":"💾 Continuación instantánea","📖 Historique":"📖 Historial",
+    "‹ Mes projets":"‹ Mis proyectos","PROJET":"PROYECTO","PROJET À PLUSIEURS PIÈCES":"PROYECTO CON VARIAS PIEZAS","OUVRAGE UNIQUE":"PROYECTO ÚNICO","✏️ Renommer":"✏️ Renombrar","Supprimer":"Eliminar","＋ Pièce":"＋ Pieza","📄 Patron / référence":"📄 Patrón / referencia","📎 Ajouter un PDF ou une image":"📎 Añadir un PDF o una imagen","👀 Voir le patron":"👀 Ver patrón","Texte du patron à copier-coller":"Texto del patrón para copiar y pegar","💾 Enregistrer le texte":"💾 Guardar texto",
+    "🧶 Ouvrage unique":"🧶 Proyecto único","🧩 Plusieurs pièces":"🧩 Varias piezas","Napperon, couture simple, une seule forme…":"Mantelito, costura sencilla, una sola forma…","Tête, pattes, carapace, assemblage…":"Cabeza, patas, caparazón, montaje…","Créer ✨":"Crear ✨","Annuler":"Cancelar",
+    "‹ Retour au projet":"‹ Volver al proyecto","TOUR EN COURS":"VUELTA ACTUAL","Sauvegarde automatique 💾":"Guardado automático 💾","📄 Voir le patron":"📄 Ver patrón","Ajoutez une instruction ✍️":"Añade una instrucción ✍️","✓ Tour terminé":"✓ Vuelta terminada","tours finis":"vueltas hechas","mailles":"puntos","objectif":"objetivo","✍️ Tour actuel":"✍️ Vuelta actual","Enregistrer":"Guardar","↶ Annuler":"↶ Deshacer","🔁 Répétitions":"🔁 Repeticiones","＋ 1 répétition":"＋ 1 repetición","📖 Historique":"📖 Historial","Aucun tour terminé 🌱":"Aún no hay vueltas terminadas 🌱","Nouveau projet":"Nuevo proyecto","Mon ouvrage":"Mi proyecto","Nouvelle pièce":"Nueva pieza","Ouvrage unique":"Proyecto único","Plusieurs pièces":"Varias piezas","Ajouter une pièce":"Añadir una pieza","📄 Mon patron":"📄 Mi patrón","Fermer":"Cerrar","Aucun fichier ou texte ajouté.":"No se ha añadido ningún archivo ni texto.","Texte copié-collé":"Texto copiado","Aperçu":"Vista previa","Patron retiré":"Patrón eliminado","Patron ajouté ✓":"Patrón añadido ✓","Référence enregistrée ✓":"Referencia guardada ✓","Tour terminé ✓":"Vuelta terminada ✓","Action annulée ↶":"Acción deshecha ↶","Répétitions enregistrées 🔁":"Repeticiones guardadas 🔁","Enregistré ✓":"Guardado ✓","Rien à annuler":"Nada que deshacer","Ajouter une instruction ✍️":"Añadir una instrucción ✍️","Votre compagnon de crochet ✨":"Tu compañero de crochet ✨"
+  }},
+  de:{flag:"🇩🇪",name:"Deutsch",strings:{
+    "Nouveau nom":"Neuer Name",
+    "Nom du projet":"Projektname",
+    "Supprimer ce patron ?":"Dieses Muster löschen?",
+    "Supprimer ce projet et toutes ses données ?":"Dieses Projekt und alle Daten löschen?",
+    "🧩 Ajouter une pièce":"🧩 Teil hinzufügen",
+    "Retirer le PDF ou l’image de ce projet ?":"PDF oder Bild aus diesem Projekt entfernen?",
+    "Tour terminé":"Runde abgeschlossen",
+    "Un seul compteur pour cet ouvrage":"Ein einziger Zähler für dieses Projekt",
+    "🧶 Compteur de l’ouvrage":"🧶 Projektzähler",
+    "Pas besoin de créer une pièce : ce compteur suit directement votre ouvrage.":"Du musst kein Teil anlegen: Dieser Zähler verfolgt dein Projekt direkt.",
+    "Ouvrir le compteur →":"Zähler öffnen →",
+    "Aucune pièce pour le moment. Ajoutez-en une quand vous en avez besoin 🧩":"Noch keine Teile. Füge eins hinzu, wenn du es brauchst 🧩",
+    "Aucun projet pour le moment 🌱":"Noch keine Projekte 🌱",
+    "Bonjour 👋":"Hallo 👋","Comptez vos tours, gardez vos notes et retrouvez votre patron au même endroit.":"Zähle deine Runden, speichere Notizen und behalte dein Muster an einem Ort.",
+    "✨ Pensé pour tous les ouvrages":"✨ Für jedes Projekt","Un ouvrage unique comme un napperon, ou un projet composé de plusieurs pièces : choisissez simplement le bon mode.":"Ein einzelnes Stück wie ein Deckchen oder ein Projekt mit mehreren Teilen: Wähle einfach den passenden Modus.",
+    "💾 Vos projets sont sauvegardés sur cet appareil.":"💾 Deine Projekte werden auf diesem Gerät gespeichert.","Pensez à conserver vos données Safari pour retrouver votre progression.":"Bewahre deine Safari-Daten auf, um deinen Fortschritt zu behalten.",
+    "＋ Nouveau projet":"＋ Neues Projekt","Pourquoi Crochet Counter ? 🧶":"Warum Crochet Counter? 🧶","🔢 Compteur intelligent":"🔢 Intelligenter Zähler","📄 Patron à portée de main":"📄 Muster griffbereit","💾 Reprise instantanée":"💾 Sofort weitermachen","📖 Historique":"📖 Verlauf",
+    "‹ Mes projets":"‹ Meine Projekte","PROJET":"PROJEKT","PROJET À PLUSIEURS PIÈCES":"MEHRTEILIGES PROJEKT","OUVRAGE UNIQUE":"EINZELNES PROJEKT","✏️ Renommer":"✏️ Umbenennen","Supprimer":"Löschen","＋ Pièce":"＋ Teil","📄 Patron / référence":"📄 Muster / Referenz","📎 Ajouter un PDF ou une image":"📎 PDF oder Bild hinzufügen","👀 Voir le patron":"👀 Muster ansehen","Texte du patron à copier-coller":"Mustertext zum Kopieren und Einfügen","💾 Enregistrer le texte":"💾 Text speichern",
+    "🧶 Ouvrage unique":"🧶 Einzelnes Projekt","🧩 Plusieurs pièces":"🧩 Mehrere Teile","Napperon, couture simple, une seule forme…":"Deckchen, einfache Naht, eine Form…","Tête, pattes, carapace, assemblage…":"Kopf, Beine, Panzer, Zusammensetzen…","Créer ✨":"Erstellen ✨","Annuler":"Abbrechen",
+    "‹ Retour au projet":"‹ Zurück zum Projekt","TOUR EN COURS":"AKTUELLE RUNDE","Sauvegarde automatique 💾":"Automatisch gespeichert 💾","📄 Voir le patron":"📄 Muster ansehen","Ajoutez une instruction ✍️":"Anleitung hinzufügen ✍️","✓ Tour terminé":"✓ Runde abgeschlossen","tours finis":"Runden fertig","mailles":"Maschen","objectif":"Ziel","✍️ Tour actuel":"✍️ Aktuelle Runde","Enregistrer":"Speichern","↶ Annuler":"↶ Rückgängig","🔁 Répétitions":"🔁 Wiederholungen","＋ 1 répétition":"＋ 1 Wiederholung","📖 Historique":"📖 Verlauf","Aucun tour terminé 🌱":"Noch keine Runden abgeschlossen 🌱","Nouveau projet":"Neues Projekt","Mon ouvrage":"Mein Projekt","Nouvelle pièce":"Neues Teil","Ouvrage unique":"Einzelnes Projekt","Plusieurs pièces":"Mehrere Teile","Ajouter une pièce":"Teil hinzufügen","📄 Mon patron":"📄 Mein Muster","Fermer":"Schließen","Aucun fichier ou texte ajouté.":"Keine Datei oder kein Text hinzugefügt.","Texte copié-collé":"Kopierter Text","Aperçu":"Vorschau","Patron retiré":"Muster entfernt","Patron ajouté ✓":"Muster hinzugefügt ✓","Référence enregistrée ✓":"Referenz gespeichert ✓","Tour terminé ✓":"Runde abgeschlossen ✓","Action annulée ↶":"Aktion rückgängig gemacht ↶","Répétitions enregistrées 🔁":"Wiederholungen gespeichert 🔁","Enregistré ✓":"Gespeichert ✓","Rien à annuler":"Nichts rückgängig zu machen","Ajouter une instruction ✍️":"Anleitung hinzufügen ✍️","Votre compagnon de crochet ✨":"Dein Häkelbegleiter ✨"
+  }},
+  it:{flag:"🇮🇹",name:"Italiano",strings:{
+    "Nouveau nom":"Nuovo nome",
+    "Nom du projet":"Nome del progetto",
+    "Supprimer ce patron ?":"Eliminare questo schema?",
+    "Supprimer ce projet et toutes ses données ?":"Eliminare questo progetto e tutti i suoi dati?",
+    "🧩 Ajouter une pièce":"🧩 Aggiungi un pezzo",
+    "Retirer le PDF ou l’image de ce projet ?":"Rimuovere il PDF o l'immagine da questo progetto?",
+    "Tour terminé":"Giro completato",
+    "Un seul compteur pour cet ouvrage":"Un unico contatore per questo progetto",
+    "🧶 Compteur de l’ouvrage":"🧶 Contatore del progetto",
+    "Pas besoin de créer une pièce : ce compteur suit directement votre ouvrage.":"Non serve creare un pezzo: questo contatore segue direttamente il tuo progetto.",
+    "Ouvrir le compteur →":"Apri il contatore →",
+    "Aucune pièce pour le moment. Ajoutez-en une quand vous en avez besoin 🧩":"Ancora nessun pezzo. Aggiungine uno quando ti serve 🧩",
+    "Aucun projet pour le moment 🌱":"Ancora nessun progetto 🌱",
+    "Bonjour 👋":"Ciao 👋","Comptez vos tours, gardez vos notes et retrouvez votre patron au même endroit.":"Conta i giri, conserva le note e tieni il tuo schema in un unico posto.",
+    "✨ Pensé pour tous les ouvrages":"✨ Pensato per ogni progetto","Un ouvrage unique comme un napperon, ou un projet composé de plusieurs pièces : choisissez simplement le bon mode.":"Un pezzo unico come un centrino, oppure un progetto con più pezzi: scegli semplicemente la modalità giusta.",
+    "💾 Vos projets sont sauvegardés sur cet appareil.":"💾 I tuoi progetti sono salvati su questo dispositivo.","Pensez à conserver vos données Safari pour retrouver votre progression.":"Conserva i dati di Safari per mantenere i tuoi progressi.",
+    "＋ Nouveau projet":"＋ Nuovo progetto","Pourquoi Crochet Counter ? 🧶":"Perché Crochet Counter? 🧶","🔢 Compteur intelligent":"🔢 Contatore intelligente","📄 Patron à portée de main":"📄 Schema a portata di mano","💾 Reprise instantanée":"💾 Riprendi subito","📖 Historique":"📖 Cronologia",
+    "‹ Mes projets":"‹ I miei progetti","PROJET":"PROGETTO","PROJET À PLUSIEURS PIÈCES":"PROGETTO CON PIÙ PEZZI","OUVRAGE UNIQUE":"PROGETTO SINGOLO","✏️ Renommer":"✏️ Rinomina","Supprimer":"Elimina","＋ Pièce":"＋ Pezzo","📄 Patron / référence":"📄 Schema / riferimento","📎 Ajouter un PDF ou une image":"📎 Aggiungi un PDF o un'immagine","👀 Voir le patron":"👀 Vedi schema","Texte du patron à copier-coller":"Testo dello schema da copiare e incollare","💾 Enregistrer le texte":"💾 Salva testo",
+    "🧶 Ouvrage unique":"🧶 Progetto singolo","🧩 Plusieurs pièces":"🧩 Più pezzi","Napperon, couture simple, une seule forme…":"Centrino, cucitura semplice, una sola forma…","Tête, pattes, carapace, assemblage…":"Testa, zampe, guscio, assemblaggio…","Créer ✨":"Crea ✨","Annuler":"Annulla",
+    "‹ Retour au projet":"‹ Torna al progetto","TOUR EN COURS":"GIRO ATTUALE","Sauvegarde automatique 💾":"Salvataggio automatico 💾","📄 Voir le patron":"📄 Vedi schema","Ajoutez une instruction ✍️":"Aggiungi un'istruzione ✍️","✓ Tour terminé":"✓ Giro completato","tours finis":"giri completati","mailles":"maglie","objectif":"obiettivo","✍️ Tour actuel":"✍️ Giro attuale","Enregistrer":"Salva","↶ Annuler":"↶ Annulla","🔁 Répétitions":"🔁 Ripetizioni","＋ 1 répétition":"＋ 1 ripetizione","📖 Historique":"📖 Cronologia","Aucun tour terminé 🌱":"Nessun giro completato 🌱","Nouveau projet":"Nuovo progetto","Mon ouvrage":"Il mio progetto","Nouvelle pièce":"Nuovo pezzo","Ouvrage unique":"Progetto singolo","Plusieurs pièces":"Più pezzi","Ajouter une pièce":"Aggiungi un pezzo","📄 Mon patron":"📄 Il mio schema","Fermer":"Chiudi","Aucun fichier ou texte ajouté.":"Nessun file o testo aggiunto.","Texte copié-collé":"Testo copiato","Aperçu":"Anteprima","Patron retiré":"Schema rimosso","Patron ajouté ✓":"Schema aggiunto ✓","Référence enregistrée ✓":"Riferimento salvato ✓","Tour terminé ✓":"Giro completato ✓","Action annulée ↶":"Azione annullata ↶","Répétitions enregistrées 🔁":"Ripetizioni salvate 🔁","Enregistré ✓":"Salvato ✓","Rien à annuler":"Niente da annullare","Ajouter une instruction ✍️":"Aggiungi un'istruzione ✍️","Votre compagnon de crochet ✨":"Il tuo compagno di uncinetto ✨"
+  }},
+  pt:{flag:"🇵🇹",name:"Português",strings:{
+    "Nouveau nom":"Novo nome",
+    "Nom du projet":"Nome do projeto",
+    "Supprimer ce patron ?":"Eliminar este padrão?",
+    "Supprimer ce projet et toutes ses données ?":"Eliminar este projeto e todos os seus dados?",
+    "🧩 Ajouter une pièce":"🧩 Adicionar peça",
+    "Retirer le PDF ou l’image de ce projet ?":"Remover o PDF ou a imagem deste projeto?",
+    "Tour terminé":"Carreira concluída",
+    "Un seul compteur pour cet ouvrage":"Um único contador para este projeto",
+    "🧶 Compteur de l’ouvrage":"🧶 Contador do projeto",
+    "Pas besoin de créer une pièce : ce compteur suit directement votre ouvrage.":"Não é preciso criar uma peça: este contador acompanha diretamente o seu projeto.",
+    "Ouvrir le compteur →":"Abrir o contador →",
+    "Aucune pièce pour le moment. Ajoutez-en une quand vous en avez besoin 🧩":"Ainda não há peças. Adicione uma quando precisar 🧩",
+    "Aucun projet pour le moment 🌱":"Ainda não há projetos 🌱",
+    "Bonjour 👋":"Olá 👋","Comptez vos tours, gardez vos notes et retrouvez votre patron au même endroit.":"Conte as carreiras, guarde as suas notas e mantenha o padrão num só lugar.",
+    "✨ Pensé pour tous les ouvrages":"✨ Feito para todos os projetos","Un ouvrage unique comme un napperon, ou un projet composé de plusieurs pièces : choisissez simplement le bon mode.":"Uma peça única, como um sousplat, ou um projeto com várias peças: escolha o modo certo.",
+    "💾 Vos projets sont sauvegardés sur cet appareil.":"💾 Os seus projetos são guardados neste dispositivo.","Pensez à conserver vos données Safari pour retrouver votre progression.":"Mantenha os dados do Safari para conservar o seu progresso.",
+    "＋ Nouveau projet":"＋ Novo projeto","Pourquoi Crochet Counter ? 🧶":"Porquê o Crochet Counter? 🧶","🔢 Compteur intelligent":"🔢 Contador inteligente","📄 Patron à portée de main":"📄 Padrão à mão","💾 Reprise instantanée":"💾 Retomar imediatamente","📖 Historique":"📖 Histórico",
+    "‹ Mes projets":"‹ Os meus projetos","PROJET":"PROJETO","PROJET À PLUSIEURS PIÈCES":"PROJETO COM VÁRIAS PEÇAS","OUVRAGE UNIQUE":"PROJETO ÚNICO","✏️ Renommer":"✏️ Renomear","Supprimer":"Eliminar","＋ Pièce":"＋ Peça","📄 Patron / référence":"📄 Padrão / referência","📎 Ajouter un PDF ou une image":"📎 Adicionar PDF ou imagem","👀 Voir le patron":"👀 Ver padrão","Texte du patron à copier-coller":"Texto do padrão para copiar e colar","💾 Enregistrer le texte":"💾 Guardar texto",
+    "🧶 Ouvrage unique":"🧶 Projeto único","🧩 Plusieurs pièces":"🧩 Várias peças","Napperon, couture simple, une seule forme…":"Sousplat, costura simples, uma forma…","Tête, pattes, carapace, assemblage…":"Cabeça, patas, carapaça, montagem…","Créer ✨":"Criar ✨","Annuler":"Cancelar",
+    "‹ Retour au projet":"‹ Voltar ao projeto","TOUR EN COURS":"CARREIRA ATUAL","Sauvegarde automatique 💾":"Gravação automática 💾","📄 Voir le patron":"📄 Ver padrão","Ajoutez une instruction ✍️":"Adicione uma instrução ✍️","✓ Tour terminé":"✓ Carreira concluída","tours finis":"carreiras concluídas","mailles":"pontos","objectif":"objetivo","✍️ Tour actuel":"✍️ Carreira atual","Enregistrer":"Guardar","↶ Annuler":"↶ Anular","🔁 Répétitions":"🔁 Repetições","＋ 1 répétition":"＋ 1 repetição","📖 Historique":"📖 Histórico","Aucun tour terminé 🌱":"Ainda não há carreiras concluídas 🌱","Nouveau projet":"Novo projeto","Mon ouvrage":"O meu projeto","Nouvelle pièce":"Nova peça","Ouvrage unique":"Projeto único","Plusieurs pièces":"Várias peças","Ajouter une pièce":"Adicionar peça","📄 Mon patron":"📄 O meu padrão","Fermer":"Fechar","Aucun fichier ou texte ajouté.":"Nenhum ficheiro ou texto adicionado.","Texte copié-collé":"Texto copiado","Aperçu":"Pré-visualização","Patron retiré":"Padrão removido","Patron ajouté ✓":"Padrão adicionado ✓","Référence enregistrée ✓":"Referência guardada ✓","Tour terminé ✓":"Carreira concluída ✓","Action annulée ↶":"Ação anulada ↶","Répétitions enregistrées 🔁":"Repetições guardadas 🔁","Enregistré ✓":"Guardado ✓","Rien à annuler":"Nada para anular","Ajouter une instruction ✍️":"Adicionar uma instrução ✍️","Votre compagnon de crochet ✨":"O seu companheiro de crochet ✨"
+  }},
+  nl:{flag:"🇳🇱",name:"Nederlands",strings:{
+    "Nouveau nom":"Nieuwe naam",
+    "Nom du projet":"Projectnaam",
+    "Supprimer ce patron ?":"Dit patroon verwijderen?",
+    "Supprimer ce projet et toutes ses données ?":"Dit project en alle gegevens verwijderen?",
+    "🧩 Ajouter une pièce":"🧩 Onderdeel toevoegen",
+    "Retirer le PDF ou l’image de ce projet ?":"De pdf of afbeelding uit dit project verwijderen?",
+    "Tour terminé":"Toer voltooid",
+    "Un seul compteur pour cet ouvrage":"Eén teller voor dit project",
+    "🧶 Compteur de l’ouvrage":"🧶 Projectteller",
+    "Pas besoin de créer une pièce : ce compteur suit directement votre ouvrage.":"Je hoeft geen onderdeel aan te maken: deze teller volgt je project direct.",
+    "Ouvrir le compteur →":"Teller openen →",
+    "Aucune pièce pour le moment. Ajoutez-en une quand vous en avez besoin 🧩":"Nog geen onderdelen. Voeg er een toe wanneer je die nodig hebt 🧩",
+    "Aucun projet pour le moment 🌱":"Nog geen projecten 🌱",
+    "Bonjour 👋":"Hallo 👋","Comptez vos tours, gardez vos notes et retrouvez votre patron au même endroit.":"Tel je toeren, bewaar je notities en houd je patroon bij de hand.",
+    "✨ Pensé pour tous les ouvrages":"✨ Voor elk project","Un ouvrage unique comme un napperon, ou un projet composé de plusieurs pièces : choisissez simplement le bon mode.":"Een enkel werkstuk zoals een kleedje, of een project met meerdere onderdelen: kies gewoon de juiste modus.",
+    "💾 Vos projets sont sauvegardés sur cet appareil.":"💾 Je projecten worden op dit apparaat opgeslagen.","Pensez à conserver vos données Safari pour retrouver votre progression.":"Bewaar je Safari-gegevens om je voortgang te behouden.",
+    "＋ Nouveau projet":"＋ Nieuw project","Pourquoi Crochet Counter ? 🧶":"Waarom Crochet Counter? 🧶","🔢 Compteur intelligent":"🔢 Slimme teller","📄 Patron à portée de main":"📄 Patroon bij de hand","💾 Reprise instantanée":"💾 Meteen verder","📖 Historique":"📖 Geschiedenis",
+    "‹ Mes projets":"‹ Mijn projecten","PROJET":"PROJECT","PROJET À PLUSIEURS PIÈCES":"PROJECT MET MEERDERE ONDERDELEN","OUVRAGE UNIQUE":"ENKEL PROJECT","✏️ Renommer":"✏️ Hernoemen","Supprimer":"Verwijderen","＋ Pièce":"＋ Onderdeel","📄 Patron / référence":"📄 Patroon / referentie","📎 Ajouter un PDF ou une image":"📎 PDF of afbeelding toevoegen","👀 Voir le patron":"👀 Patroon bekijken","Texte du patron à copier-coller":"Patroontekst om te kopiëren en plakken","💾 Enregistrer le texte":"💾 Tekst opslaan",
+    "🧶 Ouvrage unique":"🧶 Enkel project","🧩 Plusieurs pièces":"🧩 Meerdere onderdelen","Napperon, couture simple, une seule forme…":"Kleedje, eenvoudige naad, één vorm…","Tête, pattes, carapace, assemblage…":"Kop, poten, schild, montage…","Créer ✨":"Maken ✨","Annuler":"Annuleren",
+    "‹ Retour au projet":"‹ Terug naar project","TOUR EN COURS":"HUIDIGE TOER","Sauvegarde automatique 💾":"Automatisch opslaan 💾","📄 Voir le patron":"📄 Patroon bekijken","Ajoutez une instruction ✍️":"Voeg een instructie toe ✍️","✓ Tour terminé":"✓ Toer voltooid","tours finis":"voltooide toeren","mailles":"steken","objectif":"doel","✍️ Tour actuel":"✍️ Huidige toer","Enregistrer":"Opslaan","↶ Annuler":"↶ Ongedaan maken","🔁 Répétitions":"🔁 Herhalingen","＋ 1 répétition":"＋ 1 herhaling","📖 Historique":"📖 Geschiedenis","Aucun tour terminé 🌱":"Nog geen voltooide toeren 🌱","Nouveau projet":"Nieuw project","Mon ouvrage":"Mijn project","Nouvelle pièce":"Nieuw onderdeel","Ouvrage unique":"Enkel project","Plusieurs pièces":"Meerdere onderdelen","Ajouter une pièce":"Onderdeel toevoegen","📄 Mon patron":"📄 Mijn patroon","Fermer":"Sluiten","Aucun fichier ou texte ajouté.":"Geen bestand of tekst toegevoegd.","Texte copié-collé":"Gekopieerde tekst","Aperçu":"Voorbeeld","Patron retiré":"Patroon verwijderd","Patron ajouté ✓":"Patroon toegevoegd ✓","Référence enregistrée ✓":"Referentie opgeslagen ✓","Tour terminé ✓":"Toer voltooid ✓","Action annulée ↶":"Actie ongedaan gemaakt ↶","Répétitions enregistrées 🔁":"Herhalingen opgeslagen 🔁","Enregistré ✓":"Opgeslagen ✓","Rien à annuler":"Niets om ongedaan te maken","Ajouter une instruction ✍️":"Een instructie toevoegen ✍️","Votre compagnon de crochet ✨":"Jouw haakmaatje ✨"
+  }}
+};
+let currentLang=localStorage.getItem("crochetCounterLang")||"fr";
+const originalTextMap=new Map();
+function tr(text){return LANGS[currentLang]?.strings?.[text]||text}
+function translateNode(root=document.body){
+  const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);
+  const nodes=[];
+  while(walker.nextNode())nodes.push(walker.currentNode);
+  nodes.forEach(n=>{
+    if(!n.nodeValue.trim())return;
+    if(!originalTextMap.has(n))originalTextMap.set(n,n.nodeValue);
+    const raw=originalTextMap.get(n);
+    n.nodeValue=tr(raw);
+  });
+  document.querySelectorAll("[placeholder]").forEach(el=>{
+    const raw=el.getAttribute("data-i18n-placeholder")||el.getAttribute("placeholder");
+    if(!el.getAttribute("data-i18n-placeholder"))el.setAttribute("data-i18n-placeholder",raw);
+    const placeholders={
+      "Ex. (3 ms, 1 aug) × 6":{fr:"Ex. (3 ms, 1 aug) × 6",en:"E.g. (3 sc, 1 inc) × 6",es:"Ej. (3 pb, 1 aum) × 6",de:"Z. B. (3 fM, 1 Zun) × 6",it:"Es. (3 mb, 1 aum) × 6",pt:"Ex. (3 pb, 1 aum) × 6",nl:"Bijv. (3 v, 1 meerd) × 6"},
+      "Mailles":{fr:"Mailles",en:"Stitches",es:"Puntos",de:"Maschen",it:"Maglie",pt:"Pontos",nl:"Steken"},
+      "Total ex. 6":{fr:"Total ex. 6",en:"Total e.g. 6",es:"Total ej. 6",de:"Gesamt z. B. 6",it:"Totale es. 6",pt:"Total ex. 6",nl:"Totaal bijv. 6"},
+      "Réalisées":{fr:"Réalisées",en:"Done",es:"Hechas",de:"Erledigt",it:"Fatte",pt:"Feitas",nl:"Gedaan"},
+      "Ex. Tortue chenille":{fr:"Ex. Tortue chenille",en:"E.g. Chenille turtle",es:"Ej. Tortuga de chenilla",de:"Z. B. Chenille-Schildkröte",it:"Es. Tartaruga in ciniglia",pt:"Ex. Tartaruga de chenille",nl:"Bijv. chenille schildpad"},
+      "Nom de l’ouvrage":{fr:"Nom de l’ouvrage",en:"Project name",es:"Nombre del proyecto",de:"Projektname",it:"Nome del progetto",pt:"Nome do projeto",nl:"Projectnaam"}
+    };
+    if(placeholders[raw])el.placeholder=placeholders[raw][currentLang]||raw;
+  });
+  $("langBtn").textContent=LANGS[currentLang].flag;
+  document.documentElement.lang=currentLang;
+}
+function toggleLangMenu(){ $("langMenu").classList.toggle("open") }
+function setLang(lang){
+  if(!LANGS[lang])return;
+  currentLang=lang;
+  localStorage.setItem("crochetCounterLang",lang);
+  $("langMenu").classList.remove("open");
+  // Re-render dynamic screens so their newly-created nodes are translated.
+  renderHome();
+  if($("project").classList.contains("active"))renderProject();
+  if($("counter").classList.contains("active"))renderCounter();
+  translateNode();
+}
+document.addEventListener("click",e=>{
+  if(!e.target.closest("#langBtn")&&!e.target.closest("#langMenu"))$("langMenu")?.classList.remove("open");
+});
+
+
+const _renderHome=renderHome;
+renderHome=function(){_renderHome();translateNode()};
+const _renderProject=renderProject;
+renderProject=async function(){await _renderProject();translateNode()};
+const _renderCounter=renderCounter;
+renderCounter=async function(){await _renderCounter();translateNode()};
+
+renderHome();
+translateNode();
+if("serviceWorker"in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("sw.js"));
+</script>
+</body>
+</html>
